@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rate Your Experience | Anderberg Home Services</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-100: #e8f4fd;
+    --blue-200: #c5e3f6;
+    --blue-300: #7ec8ed;
+    --blue-400: #4db5e6;
+    --blue-500: #2196d4;
+    --blue-600: #1a7ab8;
+    --blue-700: #145f8f;
+    --blue-800: #0e4466;
+    --blue-900: #0a2f47;
+    --white: #ffffff;
+    --off-white: #f8fbfd;
+    --gray-100: #f0f4f8;
+    --gray-200: #dce4ec;
+    --gray-300: #b8c6d4;
+    --gray-400: #8899a8;
+    --gray-500: #5c7080;
+    --gray-600: #3d4f5f;
+    --gold-empty: #d0dbe5;
+    --gold-filled: #fbbf24;
+    --gold-glow: rgba(251, 191, 36, 0.35);
+    --success: #22c55e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+  }
+
+  body {
+    font-family: 'DM Sans', -apple-system, sans-serif;
+    background: var(--white);
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Subtle gradient background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: 
+      radial-gradient(ellipse at 30% -10%, rgba(33,150,212,0.07) 0%, transparent 55%),
+      radial-gradient(ellipse at 70% 110%, rgba(33,150,212,0.05) 0%, transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .card {
+    background: var(--white);
+    border-radius: 24px;
+    border: 1px solid var(--blue-200);
+    box-shadow: 
+      0 1px 2px rgba(10,47,71,0.04),
+      0 4px 16px rgba(10,47,71,0.06),
+      0 12px 40px rgba(10,47,71,0.04);
+    padding: 36px 24px 32px;
+    text-align: center;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  @keyframes slideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96) translateY(8px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes popBounce {
+    0% { transform: scale(0); opacity: 0; }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ── LOGO / BRAND ── */
+  .logo-area {
+    margin-bottom: 24px;
+  }
+
+  .logo-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 14px;
+    background: linear-gradient(135deg, var(--blue-400), var(--blue-700));
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(33,150,212,0.25);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-icon::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; right: 0; bottom: 0;
+    width: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  .logo-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--white);
+    position: relative;
+    z-index: 1;
+  }
+
+  .company-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--blue-900);
+    letter-spacing: -0.3px;
+  }
+
+  .company-tagline {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue-400);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 3px;
+  }
+
+  .line {
+    width: 36px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--blue-300), var(--blue-500));
+    border-radius: 10px;
+    margin: 20px auto;
+  }
+
+  /* ── ALL SCREENS ── */
+  .screen {
+    display: none;
+  }
+
+  .screen.active {
+    display: block;
+    animation: fadeIn 0.35s ease forwards;
+  }
+
+  /* ── SCREEN 1: STAR RATING ── */
+  .question {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-900);
+    line-height: 1.3;
+    margin-bottom: 4px;
+  }
+
+  .question-sub {
+    font-size: 14px;
+    color: var(--gray-400);
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+
+  .stars-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .star-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    outline: none;
+  }
+
+  .star-btn:active {
+    transform: scale(1.25);
+  }
+
+  .star-btn svg {
+    width: 50px;
+    height: 50px;
+    transition: all 0.2s ease;
+  }
+
+  .star-btn.empty svg {
+    fill: var(--gold-empty);
+  }
+
+  .star-btn.filled svg {
+    fill: var(--gold-filled);
+    filter: drop-shadow(0 2px 6px var(--gold-glow));
+  }
+
+  .rating-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-300);
+    height: 22px;
+    transition: all 0.2s ease;
+    margin-bottom: 4px;
+  }
+
+  .rating-label.show {
+    color: var(--blue-700);
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--gray-300);
+    margin-top: 4px;
+  }
+
+  /* ── SCREEN 2: PRIVATE FEEDBACK ── */
+  .feedback-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 4px;
+  }
+
+  .feedback-subtitle {
+    font-size: 14px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+
+  /* Mini stars display showing what they selected */
+  .selected-stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 24px;
+  }
+
+  .mini-star svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .mini-star.on svg {
+    fill: var(--gold-filled);
+  }
+
+  .mini-star.off svg {
+    fill: var(--gold-empty);
+  }
+
+  /* Form */
+  .field {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-500);
+    margin-bottom: 5px;
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1.5px solid var(--blue-200);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--blue-900);
+    background: var(--off-white);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--gray-300);
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--blue-400);
+    background: var(--white);
+    box-shadow: 0 0 0 3px rgba(33,150,212,0.1);
+  }
+
+  .field textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .field.error input,
+  .field.error textarea {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.08);
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: all 0.2s ease;
+    gap: 8px;
+  }
+
+  .btn-blue {
+    background: linear-gradient(135deg, var(--blue-500), var(--blue-600));
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(33,150,212,0.3);
+    margin-top: 6px;
+  }
+
+  .btn-blue:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 8px rgba(33,150,212,0.25);
+  }
+
+  .btn-blue svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--white);
+  }
+
+  .btn-back {
+    background: var(--gray-100);
+    color: var(--gray-500);
+    margin-top: 10px;
+    font-weight: 500;
+  }
+
+  .btn-back:active {
+    background: var(--gray-200);
+  }
+
+  /* ── SCREEN 3: GOOGLE REDIRECT (5 stars) ── */
+  .success-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-400), var(--blue-600));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    box-shadow: 0 6px 20px rgba(33,150,212,0.3);
+  }
+
+  .success-icon svg {
+    width: 34px;
+    height: 34px;
+    fill: var(--white);
+  }
+
+  .redirect-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 8px;
+  }
+
+  .redirect-text {
+    font-size: 15px;
+    color: var(--gray-400);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .redirect-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--blue-100);
+    border: 1px solid var(--blue-200);
+    border-radius: 12px;
+  }
+
+  .redirect-badge .spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid var(--blue-200);
+    border-top-color: var(--blue-500);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+
+  .redirect-badge span {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--blue-600);
+  }
+
+  /* ── SCREEN 4: FEEDBACK SENT THANK YOU ── */
+  .thankyou-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #34d399, var(--success));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: popBounce 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+    box-shadow: 0 6px 20px rgba(34,197,94,0.3);
+  }
+
+  .thankyou-icon svg {
+    width: 34px;
+    height: 34px;
+    fill: var(--white);
+  }
+
+  .thankyou-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--blue-900);
+    margin-bottom: 8px;
+  }
+
+  .thankyou-text {
+    font-size: 15px;
+    color: var(--gray-400);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 20px;
+    font-size: 11px;
+    color: var(--gray-300);
+    text-align: center;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 380px) {
+    .card { padding: 28px 18px 24px; }
+    .question { font-size: 20px; }
+    .star-btn svg { width: 44px; height: 44px; }
+    .stars-row { gap: 8px; }
+  }
+
+  @media (min-width: 500px) {
+    .card {
+      padding: 44px 36px 40px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="card" id="card">
+
+    <!-- ── BRAND ── -->
+    <div class="logo-area">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M7 2v11h3v9l7-12h-4l3-8z"/>
+        </svg>
+      </div>
+      <div class="company-name">Anderberg Home Services</div>
+      <div class="company-tagline">Window Cleaning & House Washing</div>
+    </div>
+    <div class="line"></div>
+
+    <!-- ════════════════════════════════════ -->
+    <!-- SCREEN 1: TAP YOUR RATING           -->
+    <!-- ════════════════════════════════════ -->
+    <div class="screen active" id="s-rating">
+      <div class="question">How'd we do?</div>
+      <div class="question-sub">Tap a star to rate your experience</div>
+
+      <div class="stars-row" id="starsRow">
+        <button class="star-btn empty" data-v="1" onclick="pick(1)" aria-label="1 star">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+        <button class="star-btn empty" data-v="2" onclick="pick(2)" aria-label="2 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+        <button class="star-btn empty" data-v="3" onclick="pick(3)" aria-label="3 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+        <button class="star-btn empty" data-v="4" onclick="pick(4)" aria-label="4 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+        <button class="star-btn empty" data-v="5" onclick="pick(5)" aria-label="5 stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </button>
+      </div>
+
+      <div class="rating-label" id="rLabel">&nbsp;</div>
+      <div class="hint">Your feedback helps us improve</div>
+    </div>
+
+    <!-- ════════════════════════════════════ -->
+    <!-- SCREEN 2: PRIVATE FEEDBACK (1-4★)   -->
+    <!-- ════════════════════════════════════ -->
+    <div class="screen" id="s-feedback">
+      <div class="feedback-title">We'd love to hear more</div>
+      <div class="feedback-subtitle">Let us know what we can improve</div>
+
+      <!-- Shows the stars they selected -->
+      <div class="selected-stars" id="miniStars">
+        <span class="mini-star off" id="ms1"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <span class="mini-star off" id="ms2"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <span class="mini-star off" id="ms3"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <span class="mini-star off" id="ms4"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+        <span class="mini-star off" id="ms5"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+      </div>
+
+      <div class="field">
+        <label for="inName">Your Name</label>
+        <input type="text" id="inName" placeholder="First name" autocomplete="given-name">
+      </div>
+
+      <div class="field">
+        <label for="inContact">Phone or Email</label>
+        <input type="text" id="inContact" placeholder="So we can follow up" autocomplete="email">
+      </div>
+
+      <div class="field" id="msgField">
+        <label for="inMsg">What could we do better?</label>
+        <textarea id="inMsg" placeholder="Tell us honestly — we want to improve..."></textarea>
+      </div>
+
+      <button class="btn btn-blue" onclick="sendFeedback()">
+        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        Send Feedback
+      </button>
+      <button class="btn btn-back" onclick="goBack()">← Change Rating</button>
+    </div>
+
+    <!-- ════════════════════════════════════ -->
+    <!-- SCREEN 3: 5-STAR GOOGLE REDIRECT    -->
+    <!-- ════════════════════════════════════ -->
+    <div class="screen" id="s-redirect">
+      <div class="success-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      </div>
+      <div class="redirect-title">You're the best!</div>
+      <div class="redirect-text">Thank you! It would mean a lot if you shared that experience on Google.</div>
+      <div class="redirect-badge">
+        <div class="spinner"></div>
+        <span>Opening Google Reviews...</span>
+      </div>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJr5dRViV8g4URoW8BpWQ4QNY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2" class="btn btn-blue" style="margin-top:16px;text-decoration:none;">
+        Leave a Google Review →
+      </a>
+    </div>
+
+    <!-- ════════════════════════════════════ -->
+    <!-- SCREEN 4: FEEDBACK THANK YOU        -->
+    <!-- ════════════════════════════════════ -->
+    <div class="screen" id="s-thanks">
+      <div class="thankyou-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+      </div>
+      <div class="thankyou-title">Feedback Received</div>
+      <div class="thankyou-text">Thank you for letting us know. We take every piece of feedback seriously and we'll follow up with you personally.</div>
+    </div>
+
+  </div><!-- /card -->
+
+  <div class="footer">© 2026 Anderberg Home Services LLC · Lakeville, MN</div>
+</div><!-- /container -->
+
+<script>
+// ┌──────────────────────────────────────────────┐
+// │  ⚙️  EDIT THESE TWO THINGS                  │
+// └──────────────────────────────────────────────┘
+
+// 1. YOUR GOOGLE REVIEW LINK
+//    → Google your business → Click "Write a review" → Copy the URL
+//    → Or use: https://search.google.com/local/writereview?placeid=XXXXX
+const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJr5dRViV8g4URoW8BpWQ4QNY&source=g.page.m.ia._&laa=nmx-review-solicitation-ia2";
+
+// 2. WHERE PRIVATE FEEDBACK GETS SENT
+//    → Sign up free at https://formspree.io
+//    → Create a form → Replace the ID below
+const FORM_ENDPOINT = "https://formspree.io/f/mvzlpajd";
+
+// ┌──────────────────────────────────────────────┐
+// │  Don't edit below unless you want to tweak   │
+// └──────────────────────────────────────────────┘
+
+const LABELS = {
+  1: "Poor",
+  2: "Not great",
+  3: "It was okay",
+  4: "Pretty good",
+  5: "Amazing!"
+};
+
+let rating = 0;
+
+function pick(val) {
+  rating = val;
+
+  // Light up stars
+  document.querySelectorAll('.star-btn').forEach((btn, i) => {
+    if (i < val) {
+      btn.classList.remove('empty');
+      btn.classList.add('filled');
+    } else {
+      btn.classList.remove('filled');
+      btn.classList.add('empty');
+    }
+  });
+
+  // Show label
+  const lbl = document.getElementById('rLabel');
+  lbl.textContent = LABELS[val];
+  lbl.classList.add('show');
+
+  // Route after short delay
+  setTimeout(() => {
+    if (val === 5) {
+      show('s-redirect');
+      setTimeout(() => {
+        window.location.href = GOOGLE_REVIEW_URL;
+      }, 2200);
+    } else {
+      // Update mini stars on feedback screen
+      for (let i = 1; i <= 5; i++) {
+        const ms = document.getElementById('ms' + i);
+        if (i <= val) {
+          ms.classList.remove('off');
+          ms.classList.add('on');
+        } else {
+          ms.classList.remove('on');
+          ms.classList.add('off');
+        }
+      }
+      show('s-feedback');
+    }
+  }, 500);
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function goBack() {
+  rating = 0;
+  document.querySelectorAll('.star-btn').forEach(s => {
+    s.classList.remove('filled');
+    s.classList.add('empty');
+  });
+  const lbl = document.getElementById('rLabel');
+  lbl.textContent = '\u00A0';
+  lbl.classList.remove('show');
+  show('s-rating');
+}
+
+async function sendFeedback() {
+  const name = document.getElementById('inName').value.trim();
+  const contact = document.getElementById('inContact').value.trim();
+  const msg = document.getElementById('inMsg').value.trim();
+
+  // Require a message
+  if (!msg) {
+    document.getElementById('msgField').classList.add('error');
+    document.getElementById('inMsg').placeholder = 'Please let us know what happened...';
+    document.getElementById('inMsg').focus();
+    return;
+  }
+  document.getElementById('msgField').classList.remove('error');
+
+  // Send to Formspree
+  try {
+    await fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        rating: rating + ' stars',
+        name: name || '(not provided)',
+        contact: contact || '(not provided)',
+        feedback: msg,
+        submitted: new Date().toLocaleString()
+      })
+    });
+  } catch (e) {
+    // Still show thanks even if network fails
+    console.error('Submit error:', e);
+  }
+
+  show('s-thanks');
+}
+</script>
+
+</body>
+</html>
